@@ -1,148 +1,150 @@
-Welcome to the Android-Studio---Simple-Calculator wiki!
+# Basic Calculator Application
 
 
-This tutorial guide you to develop a basic Calculator Android application in Android Studio.
+## This tutorial guide you to develop a basic Calculator Android application in Android Studio.
 
-Step 1:
-Create a new Android application project with an application name: “Calculator” and package name: “com.javahelps.calculator”.
+### Step 1:
+Create a new Android application project with an application name: “Calculator” and package name: “com.sumanth.calculator”.
 
-Step 2:
+### Step 2:
 By default Android uses a green Android robot icon. In this project, we are going to use a custom application icon. Therefore, delete the default ic_launcher icon set from the “mipmap” folder.
 
 
 
-Step 3:
+### Step 3:
 Get any PNG image file for the application icon. (It is recommended to have a minimum size 256x256 pixels). This icon is used to display in the Google Play as well as in the applications menu of Android devices.
 
-Step 4:
+### Step 4:
 Right click on the “mipmap” folder and select New → Image Asset
 
 
 
-Step 5:
+### Step 5:
 Browse and select your icon as the image file and click on Next → Finish buttons. (Make sure that the resource name is: ic_launcher)
 
 
 
-Step 6:
+### Step 6:
 Replace the content of activity_main.xml file by the following code. This code creates a TextView as the calculator number screen and some necessary buttons. TextView is used instead of EditText, in order to prevent manual user input using the default keypad of Android. In this code, some common properties of Buttons are not provided to reduce the length of this tutorial. In your code make sure that you have included these four attributes for all the Buttons.
 android:layout_width="0dp"
 android:layout_height="match_parent"
 android:layout_weight="1"
 android:textSize="30sp"
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
+````<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"````
+    ````xmlns:tools="http://schemas.android.com/tools"````
+    ````android:layout_width="match_parent"````
+    ````android:layout_height="match_parent"````
+    ````tools:context=".MainActivity">````
 
-    <TextView
-        android:id="@+id/txtScreen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_centerHorizontal="true"
-        android:gravity="right|center_vertical"
-        android:maxLength="16"
-        android:padding="10dp"
-        android:textAppearance="?android:attr/textAppearanceLarge"
-        android:textSize="30sp"
-        android:typeface="serif" />
+    ````<TextView````
+        ````android:id="@+id/txtScreen"````
+        ````android:layout_width="match_parent"````
+        ````android:layout_height="wrap_content"````
+        ````android:layout_alignParentTop="true"````
+        ````android:layout_centerHorizontal="true"````
+        ````android:gravity="right|center_vertical"````
+        ````android:maxLength="16"````
+        ````android:padding="10dp"````
+        ````android:textAppearance="?android:attr/textAppearanceLarge"````
+        ````android:textSize="30sp"````
+        ````android:typeface="serif" />````
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/txtScreen"
-        android:orientation="vertical">
+    ````<LinearLayout````
+        ````android:layout_width="match_parent"````
+        ````android:layout_height="match_parent"````
+        ````android:layout_below="@+id/txtScreen"````
+        ````android:orientation="vertical">````
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <Button
-                android:id="@+id/btnSeven"
-                android:text="7" />
-            <Button
-                android:id="@+id/btnEight"
-                android:text="8" />
-            <Button
-                android:id="@+id/btnNine"
-                android:text="9"/>
-            <Button
-                android:id="@+id/btnDivide"
-                android:text="/"/>
-        </LinearLayout>
+        ````<LinearLayout````
+            ````android:layout_width="match_parent"````
+            ````android:layout_height="0dp"````
+            ````android:layout_weight="1">````
+            ````<Button````
+                ````android:id="@+id/btnSeven"````
+                ````android:text="7" />````
+            ````<Button````
+                ````android:id="@+id/btnEight"````
+                ````android:text="8" />````
+            ````<Button````
+                ````android:id="@+id/btnNine"````
+                ````android:text="9"/>````
+            ````<Button````
+                ````android:id="@+id/btnDivide"````
+                ````android:text="/"/>````
+        ````</LinearLayout>````
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <Button
-                android:id="@+id/btnFour"
-                android:text="4"/>
-            <Button
-                android:id="@+id/btnFive"
-                android:text="5" />
-            <Button
-                android:id="@+id/btnSix"
-                android:text="6" />
-            <Button
-                android:id="@+id/btnMultiply"
-                android:text="*" />
-        </LinearLayout>
+        ````<LinearLayout````
+            ````android:layout_width="match_parent"````
+            ````android:layout_height="0dp"````
+            ````android:layout_weight="1">````
+            ````<Button````
+                ````android:id="@+id/btnFour"````
+                ````android:text="4"/>````
+            ````<Button````
+                ````android:id="@+id/btnFive"````
+                ````android:text="5" />````
+            ````<Button````
+                ````android:id="@+id/btnSix"````
+                ````android:text="6" />````
+            ````<Button````
+                ````android:id="@+id/btnMultiply"````
+                ````android:text="*" />````
+        ````</LinearLayout>````
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <Button
-                android:id="@+id/btnOne"
-                android:text="1" />
-            <Button
-                android:id="@+id/btnTwo"
-                android:text="2" />
-            <Button
-                android:id="@+id/btnThree"
-                android:text="3" />
-            <Button
-                android:id="@+id/btnSubtract"
-                android:text="-" />
-        </LinearLayout>
+        ````<LinearLayout````
+            ````android:layout_width="match_parent"````
+            ````android:layout_height="0dp"````
+            ````android:layout_weight="1">````
+            ````<Button````
+                ````android:id="@+id/btnOne"````
+                ````android:text="1" />````
+            ````<Button````
+                ````android:id="@+id/btnTwo"````
+                ````android:text="2" />````
+            ````<Button````
+                ````android:id="@+id/btnThree"````
+                ````android:text="3" />````
+            ````<Button````
+                ````android:id="@+id/btnSubtract"````
+                ````android:text="-" />````
+        ````</LinearLayout>````
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-            <Button
-                android:id="@+id/btnDot"
-                android:text="." />
-            <Button
-                android:id="@+id/btnZero"
-                android:text="0" />
-            <Button
-                android:id="@+id/btnClear"
-                android:text="C" />
-            <Button
-                android:id="@+id/btnAdd"
-                android:text="+" />
-        </LinearLayout>
+        ````<LinearLayout````
+            ````android:layout_width="match_parent"````
+            ````android:layout_height="0dp"````
+            ````android:layout_weight="1">````
+            ````<Button````
+                ````android:id="@+id/btnDot"````
+                ````android:text="." />````
+            ````<Button````
+                ````android:id="@+id/btnZero"````
+                ````android:text="0" />````
+            ````<Button````
+                ````android:id="@+id/btnClear"````
+                ````android:text="C" />````
+            ````<Button````
+                ````android:id="@+id/btnAdd"````
+                ````android:text="+" />````
+        ````</LinearLayout>````
 
-        <Button
-            android:id="@+id/btnEqual"
-            android:text="=" />
-    </LinearLayout>
-</RelativeLayout>
-Step 7:
+        ````<Button````
+            ````android:id="@+id/btnEqual"````
+            ````android:text="=" />````
+    ````</LinearLayout>````
+````</RelativeLayout>````
+````````````
+
+### Step 7:
 Right click on the “drawable” folder and select New → Drawable resource file.
 
 
 
-Step 8:
+### Step 8:
 Create a drawable file with a name button.
 
 
 
-Step 9:
+### Step 9:
 Replace the content of button.xml by the following code. This drawable resource is used to decorate the buttons of the calculator. There are two gradient shapes in this code; one is for button pressed state and another for normal state.
 <?xml version="1.0" encoding="utf-8" ?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
@@ -163,12 +165,12 @@ Replace the content of button.xml by the following code. This drawable resource 
         </shape>
     </item>
 </selector>
-Step 10:
+### Step 10:
 For all the buttons in the activity_main.xml, add a property “android:background”.
 android:background="@drawable/button"
 After the modification, activity_main.xml must be like this.
 
-Step 11:
+### Step 11:
 To evaluate the arithmetic expressions, exp4J library is used in this project. Open the “build.gradle (Module: app)” file from the Gradle scripts. Add a dependency 'net.objecthunter:exp4j:0.4.4' to the project as shown below.
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
@@ -179,9 +181,9 @@ Once you save the file, Android Studio will ask to sync the project. Allow it to
 
 
 
-Step 12:
+### Step 12:
 Modify the MainActivity.java as provided below. Complete description about the code is provided in comments.
-package com.javahelps.calculator;
+package com.sumanth.calculator;
 
 import android.os.Bundle;
 import android.support.v7.app.ActionBarActivity;
@@ -326,7 +328,7 @@ public class MainActivity extends ActionBarActivity {
     }
 }
 
-Step 13:
+### Step 13:
 Save all the changes and run the application.
 
 
